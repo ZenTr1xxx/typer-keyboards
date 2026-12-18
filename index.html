@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typer. — Custom Mechanical Keyboards</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b3b3b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%23ffffff'%3ET%3Ctspan fill='%23fe7951'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Leaflet CSS (Free interactive map) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <a href="#home" class="brand-logo">Typer.</a>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="#home">Home</a>
+      <a href="#process">Process</a>
+      <a href="#works">Works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="header-cta">Get quote</a>
+
+    <button class="burger-btn" id="burgerBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span class="burger-line burger-line--top"></span>
+      <span class="burger-line burger-line--mid"></span>
+      <span class="burger-line burger-line--bot"></span>
+    </button>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+      <a href="#home" class="js-menu-link">Home</a>
+      <a href="#process" class="js-menu-link">Process</a>
+      <a href="#works" class="js-menu-link">Works</a>
+      <a href="#faq" class="js-menu-link">FAQ</a>
+      <a href="#contact" class="js-menu-link">Contact</a>
+      <a href="#contact" class="mobile-menu-cta js-menu-link">Get quote</a>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <section id="home" class="section-hero">
+    <div class="hero-content">
+      <div class="hero-copy">
+        <p class="hero-kicker js-hero-reveal">modern keyboards</p>
+        <h1 class="hero-title js-hero-reveal">Perfect typing experience</h1>
+        <p class="hero-desc js-hero-reveal">We build custom mechanical keyboards tailored to your needs.</p>
+        <a href="#contact" class="cta-btn hero-btn js-hero-reveal js-magnetic-cta">
+          <span class="cta-btn-text">Order assembly</span>
+          <img src="assets/icon-arrow-ne.svg" alt="" width="18" height="18" class="cta-btn-icon" draggable="false" />
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-keyboard-frame js-hero-kb">
+          <div class="hero-kb-float">
+            <img src="assets/hero-keyboard.png" alt="Custom mechanical keyboard" class="hero-keyboard-img" draggable="false" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PROCESS -->
+  <section id="process" class="section-process">
+    <h2 class="section-title js-reveal">The Process</h2>
+
+    <div class="process-layout">
+      <div class="process-visual js-process-kb">
+        <div class="process-kb-frame">
+          <img src="assets/process-keyboard.png" alt="Exploded view of custom mechanical keyboard components" class="process-kb-img" draggable="false" />
+        </div>
+      </div>
+
+      <div class="process-steps">
+        <p class="process-step js-step">You choose your budget and tell us your preferences.</p>
+        <div class="process-chevron js-step" aria-hidden="true">
+          <img src="assets/icon-chevron-down.svg" alt="" width="10" height="19" draggable="false" />
+        </div>
+
+        <p class="process-step js-step">We discuss possible component options with you.</p>
+        <div class="process-chevron js-step" aria-hidden="true">
+          <img src="assets/icon-chevron-down.svg" alt="" width="10" height="19" draggable="false" />
+        </div>
+
+        <p class="process-step js-step">We accept payment and begin assembly.</p>
+        <div class="process-chevron js-step" aria-hidden="true">
+          <img src="assets/icon-chevron-down.svg" alt="" width="10" height="19" draggable="false" />
+        </div>
+
+        <p class="process-step js-step">You receive your order and confirm the work is completed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works" class="section-works">
+    <h2 class="section-title js-reveal">Works</h2>
+
+    <div class="works-stage">
+      <button class="carousel-arrow carousel-arrow--prev" id="worksPrev" type="button" aria-label="Previous work">
+        <span class="carousel-arrow-pill">
+          <svg class="carousel-arrow-chevron" width="9" height="15" viewBox="0 0 9 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M7.5 1.5L1.5 7.5L7.5 13.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </button>
+
+      <div class="works-viewport" id="worksViewport">
+        <div class="works-glow" aria-hidden="true"></div>
+        <div class="works-track" id="worksTrack">
+          <!-- Card 1 -->
+          <article class="work-card js-work-card">
+            <div class="work-card-surface">
+              <div class="work-media">
+                <img src="assets/work-redline.webp" alt="80% Redline Classic mechanical keyboard" class="work-img work-img--redline" decoding="async" draggable="false" />
+              </div>
+              <div class="work-body">
+                <h3 class="work-title">80% Redline Classic</h3>
+                <p class="work-desc">Switches: Gateron Oil King — smooth, factory-lubed linear switches delivering a deep, crisp "thock" sound.</p>
+              </div>
+              <div class="work-rating-pill" aria-label="Rated 5 out of 5 stars">
+                <img src="assets/work-btn-label.svg" alt="5 stars" width="69" height="12" draggable="false" />
+              </div>
+            </div>
+            <div class="work-rating-tab" aria-hidden="true">
+              <img src="assets/work-btn-label.svg" alt="" width="69" height="12" draggable="false" />
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="work-card js-work-card">
+            <div class="work-card-surface">
+              <div class="work-media">
+                <img src="assets/work-nothing.webp" alt="65% Nothing mechanical keyboard" class="work-img work-img--nothing" decoding="async" draggable="false" />
+              </div>
+              <div class="work-body">
+                <h3 class="work-title">65% "Nothing"</h3>
+                <p class="work-desc">Switches: Drop + Invyr Holy Panda — iconic tactile switches with a rounded bump built for fast, clean typing.</p>
+              </div>
+              <div class="work-rating-pill" aria-label="Rated 5 out of 5 stars">
+                <img src="assets/work-btn-label.svg" alt="5 stars" width="69" height="12" draggable="false" />
+              </div>
+            </div>
+            <div class="work-rating-tab" aria-hidden="true">
+              <img src="assets/work-btn-label.svg" alt="" width="69" height="12" draggable="false" />
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="work-card js-work-card">
+            <div class="work-card-surface">
+              <div class="work-media">
+                <img src="assets/work-retrodial.webp" alt="75% RetroDial mechanical keyboard" class="work-img work-img--retrodial" decoding="async" draggable="false" />
+              </div>
+              <div class="work-body">
+                <h3 class="work-title">75% "RetroDial"</h3>
+                <p class="work-desc">Switches: Gazzew Boba U4T — top-tier tactile switches with a strong "D-shaped" bump and zero stem wobble.</p>
+              </div>
+              <div class="work-rating-pill" aria-label="Rated 5 out of 5 stars">
+                <img src="assets/work-btn-label.svg" alt="5 stars" width="69" height="12" draggable="false" />
+              </div>
+            </div>
+            <div class="work-rating-tab" aria-hidden="true">
+              <img src="assets/work-btn-label.svg" alt="" width="69" height="12" draggable="false" />
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="work-card js-work-card">
+            <div class="work-card-surface">
+              <div class="work-media">
+                <img src="assets/work-obsidian.webp" alt="65% Obsidian Pulse mechanical keyboard" class="work-img work-img--studio" decoding="async" draggable="false" />
+              </div>
+              <div class="work-body">
+                <h3 class="work-title">65% "Obsidian Pulse"</h3>
+                <p class="work-desc">Switches: Cherry MX Black Hyperglide — classic heavy linear switches tuned for a rich, crisp acoustic profile.</p>
+              </div>
+              <div class="work-rating-pill" aria-label="Rated 5 out of 5 stars">
+                <img src="assets/work-btn-label.svg" alt="5 stars" width="69" height="12" draggable="false" />
+              </div>
+            </div>
+            <div class="work-rating-tab" aria-hidden="true">
+              <img src="assets/work-btn-label.svg" alt="" width="69" height="12" draggable="false" />
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="work-card js-work-card">
+            <div class="work-card-surface">
+              <div class="work-media">
+                <img src="assets/work-sandstone.webp" alt="75% Sandstone Pro mechanical keyboard" class="work-img work-img--studio" decoding="async" draggable="false" />
+              </div>
+              <div class="work-body">
+                <h3 class="work-title">75% "Sandstone Pro"</h3>
+                <p class="work-desc">Switches: Alpaca V2 Linear — silky smooth linear switches with hand-lubed housings and a clean muted sound.</p>
+              </div>
+              <div class="work-rating-pill" aria-label="Rated 5 out of 5 stars">
+                <img src="assets/work-btn-label.svg" alt="5 stars" width="69" height="12" draggable="false" />
+              </div>
+            </div>
+            <div class="work-rating-tab" aria-hidden="true">
+              <img src="assets/work-btn-label.svg" alt="" width="69" height="12" draggable="false" />
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="work-card js-work-card">
+            <div class="work-card-surface">
+              <div class="work-media">
+                <img src="assets/work-coppermint.webp" alt="60% Copper Mint mechanical keyboard" class="work-img work-img--studio" decoding="async" draggable="false" />
+              </div>
+              <div class="work-body">
+                <h3 class="work-title">60% "Copper Mint"</h3>
+                <p class="work-desc">Switches: Zealios V2 67g — sharp tactile switches offering snappy feedback right at the top of every press.</p>
+              </div>
+              <div class="work-rating-pill" aria-label="Rated 5 out of 5 stars">
+                <img src="assets/work-btn-label.svg" alt="5 stars" width="69" height="12" draggable="false" />
+              </div>
+            </div>
+            <div class="work-rating-tab" aria-hidden="true">
+              <img src="assets/work-btn-label.svg" alt="" width="69" height="12" draggable="false" />
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <button class="carousel-arrow carousel-arrow--next" id="worksNext" type="button" aria-label="Next work">
+        <span class="carousel-arrow-pill">
+          <svg class="carousel-arrow-chevron" width="9" height="15" viewBox="0 0 9 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M1.5 1.5L7.5 7.5L1.5 13.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section-faq">
+    <h2 class="section-title js-reveal">FAQ</h2>
+
+    <div class="faq-list">
+      <div class="faq-item js-faq-item">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span class="faq-question">Do I need to provide the parts, or do you source them?</span>
+          <span class="faq-plus" aria-hidden="true">
+            <span class="faq-plus-v"></span>
+            <span class="faq-plus-h"></span>
+          </span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-answer">
+            We can do either! You can ship us parts you already bought, or we can source the case, PCB, switches, stabilizers, and keycaps for you based on your budget and sound preference.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item js-faq-item">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span class="faq-question">How long does it take to assemble my keyboard?</span>
+          <span class="faq-plus" aria-hidden="true">
+            <span class="faq-plus-v"></span>
+            <span class="faq-plus-h"></span>
+          </span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-answer">
+            Once all components arrive at our workshop, assembly, hand-lubing, tuning, and full QA testing typically take 3–5 business days before shipping out to you.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item js-faq-item">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span class="faq-question">What modifications are included in the assembly service?</span>
+          <span class="faq-plus" aria-hidden="true">
+            <span class="faq-plus-v"></span>
+            <span class="faq-plus-h"></span>
+          </span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-answer">
+            Every build includes stabilizer balancing and lubing, case and PCB foam tuning, tape/force-break mods where appropriate, switch lubing/filming on request, and full QMK/VIA keymap setup.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item js-faq-item">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span class="faq-question">I don’t know much about custom keyboards. Can you help me?</span>
+          <span class="faq-plus" aria-hidden="true">
+            <span class="faq-plus-v"></span>
+            <span class="faq-plus-h"></span>
+          </span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-answer">
+            Absolutely. Just tell us your budget, layout preference (65%, 75%, TKL, etc.), and whether you want a quiet, tactile, or deep "thocky" feel—we will walk you through curated options step by step.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item js-faq-item">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span class="faq-question">Do you modify or upgrade pre-built keyboards?</span>
+          <span class="faq-plus" aria-hidden="true">
+            <span class="faq-plus-v"></span>
+            <span class="faq-plus-h"></span>
+          </span>
+        </button>
+        <div class="faq-panel">
+          <div class="faq-answer">
+            Yes! We upgrade hot-swap and soldered pre-built boards with better switches, tuned stabilizers, acoustic mods, and custom keycaps to transform both sound and typing feel.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT US (Matches updated Figma 2055:29 — 70px inputs, 20px radius, 23px gap, 40px map radius) -->
+  <section id="contact" class="section-contact">
+    <h2 class="section-title js-reveal">Contact us</h2>
+
+    <div class="contact-layout">
+      <form class="contact-form js-contact-el" id="contactForm" novalidate>
+        <div class="form-field">
+          <input type="text" name="name" placeholder="Your Full Name" aria-label="Your Full Name" required />
+        </div>
+
+        <div class="form-field">
+          <input type="email" name="email" placeholder="Your Email" aria-label="Your Email" required />
+        </div>
+
+        <div class="form-field form-field--budget" id="budgetField">
+          <span class="currency-prefix" aria-hidden="true">$</span>
+          <input
+            type="text"
+            name="budget"
+            inputmode="numeric"
+            placeholder="Your Budget (e.g. 350)"
+            aria-label="Your Budget in US Dollars"
+          />
+          <span class="currency-code" aria-hidden="true">USD</span>
+        </div>
+
+        <div class="form-field form-field--textarea">
+          <textarea name="message" rows="1" placeholder="Your Message" aria-label="Your Message" required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="cta-btn contact-btn js-magnetic-cta">
+            <span class="cta-btn-text">Send Message</span>
+            <img src="assets/icon-arrow-ne.svg" alt="" width="18" height="18" class="cta-btn-icon" draggable="false" />
+          </button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="contact-map-wrap js-contact-el">
+        <div id="workshopMap" class="contact-map-canvas" aria-label="Interactive map of Typer workshop in San Francisco"></div>
+        <div class="contact-map-tint" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h3 class="footer-heading">Address</h3>
+        <p class="footer-text">NX 234 Public Square San Francisco 65368</p>
+      </div>
+
+      <div class="footer-col footer-col--center">
+        <h3 class="footer-heading">Contact Details</h3>
+        <a href="mailto:Typer@gmail.com" class="footer-text footer-link">Typer@gmail.com</a>
+      </div>
+
+      <div class="footer-col footer-col--right">
+        <h3 class="footer-heading">Work Hours</h3>
+        <p class="footer-text">Monday To Friday 9:00 AM to 8:00 PM</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-love">Made With <span>Love</span></p>
+      <a href="#home" class="back-to-home">
+        <span>Back To Home</span>
+        <svg class="back-to-home-icon" width="19" height="25" viewBox="0 0 19 25.0617" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0.499874 9.67386C0.657298 9.81638 0.844287 9.92945 1.05014 10.0066C1.25599 10.0837 1.47666 10.1235 1.69952 10.1235C1.92238 10.1235 2.14305 10.0837 2.3489 10.0066C2.55475 9.92945 2.74174 9.81638 2.89917 9.67386L9.50148 3.70884L16.1038 9.67386C16.422 9.96132 16.8535 10.1228 17.3034 10.1228C17.7534 10.1228 18.1849 9.96132 18.5031 9.67386C18.8213 9.38641 19 8.99653 19 8.59001C19 8.18349 18.8213 7.79361 18.5031 7.50616L10.6926 0.449596C10.5352 0.307075 10.3482 0.194005 10.1424 0.116858C9.93651 0.03971 9.71583 -8.97803e-09 9.49297 8.83734e-10C9.27011 1.07455e-08 9.04944 0.0397101 8.84359 0.116858C8.63774 0.194005 8.45075 0.307076 8.29333 0.449596L0.482857 7.50616C-0.163761 8.09036 -0.163761 9.07428 0.499874 9.67386Z" fill="currentColor" />
+          <rect x="8" y="3.06173" width="3" height="22" rx="1.5" fill="currentColor" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- GSAP 3 + ScrollTrigger + Leaflet via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js"></script>
+  <script src="app.js?v=7"></script>
+</body>
+</html>
