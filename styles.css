@@ -24,6 +24,7 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   font-family: var(--font-main);
   background-color: var(--bg-dark);
@@ -43,17 +44,64 @@ a {
   text-decoration: none;
 }
 
+a,
+button,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
 button,
 input,
 textarea {
   font-family: inherit;
   border: none;
-  outline: none;
   background: none;
 }
 
 button {
   cursor: pointer;
+}
+
+/* Accessible keyboard focus states (:focus-visible only, never removes keyboard focus) */
+a:focus-visible,
+button:focus-visible,
+.works-viewport:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.cta-btn:focus-visible,
+.mobile-menu-cta:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+.faq-trigger:focus-visible {
+  outline-offset: -3px;
+  border-radius: 20px;
+}
+
+/* Skip to main content link (keyboard & screen reader accessibility) */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  top: 16px;
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
 }
 
 /* ---------- Shared Section Heading & Refined CTA ---------- */
@@ -62,6 +110,7 @@ button {
   font-weight: 700;
   line-height: normal;
   text-align: center;
+  text-wrap: balance;
   color: var(--white);
 }
 
@@ -85,10 +134,10 @@ button {
   will-change: transform;
   transition:
     background-color 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.16s ease;
 }
 
-/* Subtle restrained sheen sweep across button surface */
 .cta-btn::before {
   content: '';
   position: absolute;
@@ -130,12 +179,13 @@ button {
   }
 }
 
+/* Independent CSS scale composes cleanly with GSAP magnetic transform without snapping */
 .cta-btn:active {
-  transform: scale(0.98) !important;
+  scale: 0.98;
 }
 
 /* =========================================================
-   1. HEADER & MOBILE MENU (Generous hit targets, exact visual spacing)
+   1. HEADER & MOBILE MENU
    ========================================================= */
 .site-header {
   position: absolute;
@@ -160,7 +210,6 @@ button {
   padding: 14px 10px 14px 0;
 }
 
-/* Visual gap stays exact 14px (7px right + 7px left), while hit zone grows to 54px tall! */
 .main-nav {
   position: absolute;
   left: 50%;
@@ -179,7 +228,6 @@ button {
   transition: color 0.22s ease;
 }
 
-/* Generous hit padding around Get quote while keeping visual right alignment at 50px */
 .header-cta {
   display: inline-flex;
   align-items: center;
@@ -194,12 +242,13 @@ button {
   color: var(--orange);
 }
 
-/* Burger button: left-anchored lines for exact reversible animation */
+/* Burger button: 44x44px accessible tap target, left-anchored lines for exact reversible X */
 .burger-btn {
   display: none;
   position: relative;
-  width: 24px;
-  height: 24px;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
   z-index: 45;
   flex-shrink: 0;
   -webkit-tap-highlight-color: transparent;
@@ -207,7 +256,7 @@ button {
 
 .burger-line {
   position: absolute;
-  left: 2px;
+  left: 12px;
   width: 20px;
   height: 2px;
   background: #d9d9d9;
@@ -217,18 +266,18 @@ button {
 }
 
 .burger-line--top {
-  top: 4px;
+  top: 14px;
 }
 
 .burger-line--mid {
-  top: 11px;
+  top: 21px;
 }
 
 .burger-line--bot {
-  top: 18px;
+  top: 28px;
 }
 
-/* Mobile Menu Drawer (animated via GSAP timeline for exact reverse) */
+/* Mobile Menu Drawer */
 .mobile-menu {
   display: none;
   position: fixed;
@@ -237,7 +286,9 @@ button {
   background: linear-gradient(180deg, rgba(44, 44, 44, 0.98) 0%, rgba(62, 62, 62, 0.97) 100%);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  padding: 104px var(--pad-x) 40px;
+  padding: calc(104px + env(safe-area-inset-top)) var(--pad-x) calc(40px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   opacity: 0;
   clip-path: inset(0% 0% 100% 0%);
   pointer-events: none;
@@ -322,6 +373,7 @@ button {
   font-size: clamp(40px, 3.2vw, 55px);
   font-weight: 700;
   line-height: 1.15;
+  text-wrap: balance;
   color: var(--white);
   margin-bottom: 28px;
 }
@@ -398,13 +450,6 @@ button {
   top: -27.11%;
   max-width: none;
   display: block;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-kb-float {
-    animation: none;
-    transform: none;
-  }
 }
 
 /* =========================================================
@@ -504,7 +549,6 @@ button {
   gap: 28px;
 }
 
-/* Generous invisible click area around the 36x74 pill; negative margin preserves exact layout */
 .carousel-arrow {
   position: relative;
   flex-shrink: 0;
@@ -538,7 +582,6 @@ button {
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Zero scale() -> ZERO SVG blur in Firefox/Zen! Crisp gentle nudge + warm lift */
 @media (hover: hover) {
   .carousel-arrow:hover .carousel-arrow-pill {
     background-color: #ffffff;
@@ -717,7 +760,6 @@ button {
   justify-content: center;
 }
 
-/* Desktop exact 3-card viewport math (uses container width so 0px clipping at any width) */
 @media (min-width: 1201px) {
   .works-viewport {
     max-width: 1384px;
@@ -737,7 +779,7 @@ button {
 }
 
 /* =========================================================
-   5. FAQ (Seamless gradient: #666666 -> #3b3b3b)
+   5. FAQ (CSS Grid smooth accordion — never clips on resize)
    ========================================================= */
 .section-faq {
   position: relative;
@@ -829,23 +871,34 @@ button {
 }
 
 .faq-panel {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.35s ease;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
 }
 
 .faq-answer {
-  padding: 0 43px 22px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 43px;
   font-size: 17px;
   font-weight: 400;
   line-height: 1.5;
   color: var(--text-dark);
   user-select: text;
   cursor: text;
+  transition: padding-bottom 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.is-open .faq-answer {
+  padding-bottom: 22px;
 }
 
 /* =========================================================
-   6. CONTACT US (Updated Figma 2055:29 — 70px inputs, 20px radius, 23px gap)
+   6. CONTACT US
    ========================================================= */
 .section-contact {
   position: relative;
@@ -875,6 +928,7 @@ button {
 }
 
 .form-field {
+  color-scheme: light;
   background-color: var(--light-grey);
   border-radius: 20px;
   height: 70px;
@@ -895,9 +949,9 @@ button {
   font-size: 20px;
   font-weight: 500;
   color: #272727;
+  outline: none;
 }
 
-/* USD Budget Currency Field (Stripe/Linear style prefix + right badge) */
 .form-field--budget {
   padding: 0 24px 0 32px;
   gap: 8px;
@@ -907,13 +961,14 @@ button {
   padding: 0;
   flex: 1;
   min-width: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .currency-prefix {
   font-size: 21px;
   font-weight: 700;
   color: var(--text-dark);
-  opacity: 0.72;
+  opacity: 0.78;
   line-height: 1;
   transition: color 0.22s ease, opacity 0.22s ease;
   user-select: none;
@@ -924,10 +979,10 @@ button {
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--text-dark);
-  opacity: 0.6;
+  opacity: 0.75;
   padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(83, 83, 83, 0.1);
+  background: rgba(83, 83, 83, 0.12);
   transition: color 0.22s ease, background-color 0.22s ease, opacity 0.22s ease;
   user-select: none;
   flex-shrink: 0;
@@ -956,7 +1011,7 @@ button {
 .form-field input::placeholder,
 .form-field textarea::placeholder {
   color: var(--text-dark);
-  opacity: 0.8;
+  opacity: 1;
 }
 
 .form-actions {
@@ -975,10 +1030,10 @@ button {
 }
 
 .form-status.is-error {
-  color: #ffb199;
+  color: #ffd6c9;
 }
 
-/* Interactive Leaflet Map matching Figma's rounded-[40px] & muted light aesthetic */
+/* Interactive Leaflet Map */
 .contact-map-wrap {
   position: relative;
   width: 100%;
@@ -1003,7 +1058,6 @@ button {
   z-index: 450;
 }
 
-/* Clean minimal cool-grey map tone matching Figma (zero yellow roads, zero clutter) */
 .contact-map-wrap .leaflet-tile-pane {
   filter: contrast(1.03) saturate(1.1);
 }
@@ -1058,7 +1112,7 @@ button {
 }
 
 /* =========================================================
-   7. FOOTER (Reduced gap between rows, NO white divider line)
+   7. FOOTER
    ========================================================= */
 .site-footer {
   background: linear-gradient(0deg, #3b3b3b 58.09%, #666666 123.43%);
@@ -1144,6 +1198,29 @@ button {
   height: 25px;
   display: block;
   flex-shrink: 0;
+}
+
+/* =========================================================
+   REDUCED MOTION SUPPORT
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-kb-float {
+    animation: none;
+    transform: none;
+  }
+
+  .cta-btn::before,
+  .work-card,
+  .work-img,
+  .faq-panel,
+  .faq-answer,
+  .carousel-arrow-chevron {
+    transition: none;
+  }
 }
 
 /* =========================================================
@@ -1281,6 +1358,10 @@ button {
 @media (max-width: 640px) {
   :root {
     --pad-x: 32px;
+  }
+
+  section[id] {
+    scroll-margin-top: 64px;
   }
 
   .site-header {
@@ -1490,8 +1571,12 @@ button {
   }
 
   .faq-answer {
-    padding: 0 16px 14px;
+    padding: 0 16px;
     font-size: 13.5px;
+  }
+
+  .faq-item.is-open .faq-answer {
+    padding-bottom: 14px;
   }
 
   .section-contact {
@@ -1512,10 +1597,11 @@ button {
     border-radius: 16px;
   }
 
+  /* 16px font-size prevents forced iOS Safari viewport zoom on input focus */
   .form-field input,
   .form-field textarea {
     padding: 0 20px;
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .form-field--budget {
@@ -1527,7 +1613,7 @@ button {
   }
 
   .currency-prefix {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .currency-code {
@@ -1536,7 +1622,7 @@ button {
   }
 
   .form-field--textarea textarea {
-    padding-top: 19px;
+    padding-top: 17px;
     padding-bottom: 10px;
   }
 

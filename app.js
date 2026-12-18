@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scrollBehavior = prefersReduced ? 'auto' : 'smooth';
   const siteHeader = document.getElementById('siteHeader');
 
   /* =========================================================
@@ -49,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
         onReverseComplete: () => {
           mobileMenu.classList.remove('is-open');
           mobileMenu.setAttribute('aria-hidden', 'true');
-          unlockBodyScroll();
+          mobileMenu.inert = true;
         },
       });
 
@@ -90,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 0.14);
     }
 
-    const setMenuState = (open) => {
+    const setMenuState = (open, { returnFocus = false } = {}) => {
       if (open === isMenuOpen) return;
       isMenuOpen = open;
       burgerBtn.setAttribute('aria-expanded', String(open));
@@ -99,15 +100,21 @@ document.addEventListener('DOMContentLoaded', () => {
       if (menuTl) {
         if (open) {
           lockBodyScroll();
+          mobileMenu.inert = false;
           mobileMenu.classList.add('is-open');
           mobileMenu.setAttribute('aria-hidden', 'false');
           menuTl.timeScale(1).play();
         } else {
+          // Unlock scroll immediately so clicking a drawer nav link can scroll without race condition
+          unlockBodyScroll();
+          mobileMenu.inert = true;
           menuTl.timeScale(1.15).reverse();
+          if (returnFocus) burgerBtn.focus();
         }
       } else {
         if (open) {
           lockBodyScroll();
+          mobileMenu.inert = false;
           mobileMenu.classList.add('is-open');
           mobileMenu.style.clipPath = 'inset(0% 0% 0% 0%)';
           mobileMenu.style.opacity = '1';
@@ -116,6 +123,8 @@ document.addEventListener('DOMContentLoaded', () => {
           if (lineTop) lineTop.style.transform = 'rotate(45deg)';
           if (lineBot) lineBot.style.transform = 'rotate(-45deg)';
         } else {
+          unlockBodyScroll();
+          mobileMenu.inert = true;
           mobileMenu.classList.remove('is-open');
           mobileMenu.style.clipPath = 'inset(0% 0% 100% 0%)';
           mobileMenu.style.opacity = '0';
@@ -123,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (lineMid) lineMid.style.opacity = '1';
           if (lineTop) lineTop.style.transform = 'none';
           if (lineBot) lineBot.style.transform = 'none';
-          unlockBodyScroll();
+          if (returnFocus) burgerBtn.focus();
         }
       }
     };
@@ -135,7 +144,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isMenuOpen) setMenuState(false);
+      if (e.key === 'Escape' && isMenuOpen) {
+        setMenuState(false, { returnFocus: true });
+      }
     });
 
     window.addEventListener('resize', () => {
@@ -168,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =========================================================
-     3. Smooth Anchor Navigation (reliable Back To Home)
+     3. Smooth Anchor Navigation (honors prefers-reduced-motion)
      ========================================================= */
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
@@ -178,15 +189,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!target) return;
       e.preventDefault();
       if (targetId === '#home') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: scrollBehavior });
       } else {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
       }
     });
   });
 
   /* =========================================================
-     4. Works Slider: 60 FPS GSAP Scroll + rAF Inertia Drag + Touch Swipe
+     4. Works Slider: 60 FPS GSAP Scroll + rAF Drag + Keyboard Support
      ========================================================= */
   const worksViewport = document.getElementById('worksViewport');
   const worksTrack = document.getElementById('worksTrack');
@@ -227,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
           },
         });
       } else {
-        worksViewport.scrollTo({ left: clamped, behavior: 'smooth' });
+        worksViewport.scrollTo({ left: clamped, behavior: scrollBehavior });
       }
     };
 
@@ -247,7 +258,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (worksPrev) worksPrev.addEventListener('click', () => scrollSliderBy(-1));
     if (worksNext) worksNext.addEventListener('click', () => scrollSliderBy(1));
 
-    // Smooth rAF-synced Mouse / Pointer Drag with gentle inertia snap
+    // Keyboard ArrowLeft / ArrowRight support when viewport is focused
+    worksViewport.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        scrollSliderBy(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        scrollSliderBy(-1);
+      }
+    });
+
+    // Smooth rAF-synced Mouse / Pointer Drag (primary button only)
     let isPointerDown = false;
     let startX = 0;
     let startScrollLeft = 0;
@@ -262,7 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     worksViewport.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'touch') return;
+      if (e.pointerType === 'touch' || e.button !== 0) return;
       if (activeTween) activeTween.kill();
       isPointerDown = true;
       startX = e.clientX;
@@ -297,11 +319,13 @@ document.addEventListener('DOMContentLoaded', () => {
         worksViewport.releasePointerCapture(e.pointerId);
       }
 
-      // Smooth inertia glide snapped cleanly to the nearest card
-      const step = getStepWidth();
-      const projected = worksViewport.scrollLeft - velocity * 8;
-      const nearestIndex = Math.round(projected / step);
-      animateScrollTo(nearestIndex * step);
+      // Only snap when user actually dragged (>4px)
+      if (e && Math.abs(e.clientX - startX) > 4) {
+        const step = getStepWidth();
+        const projected = worksViewport.scrollLeft - velocity * 8;
+        const nearestIndex = Math.round(projected / step);
+        animateScrollTo(nearestIndex * step);
+      }
     };
 
     worksViewport.addEventListener('pointerup', endDrag);
@@ -309,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =========================================================
-     5. FAQ Accordion (Header toggles; Answer stays selectable/copyable)
+     5. FAQ Accordion (CSS grid rows — never clips on resize)
      ========================================================= */
   const faqItems = document.querySelectorAll('.faq-item');
 
@@ -327,18 +351,18 @@ document.addEventListener('DOMContentLoaded', () => {
           const otherTrigger = other.querySelector('.faq-trigger');
           const otherPanel = other.querySelector('.faq-panel');
           if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
-          if (otherPanel) otherPanel.style.maxHeight = '0px';
+          if (otherPanel) otherPanel.setAttribute('aria-hidden', 'true');
         }
       });
 
       item.classList.toggle('is-open', willOpen);
       trigger.setAttribute('aria-expanded', String(willOpen));
-      panel.style.maxHeight = willOpen ? `${panel.scrollHeight}px` : '0px';
+      panel.setAttribute('aria-hidden', String(!willOpen));
     });
   });
 
   /* =========================================================
-     6. USD Budget Input UX + Contact Form Validation
+     6. USD Budget Input UX + Accessible Contact Form Validation
      ========================================================= */
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
@@ -347,7 +371,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (budgetInput && budgetField) {
     const syncBudgetState = () => {
-      // Strip stray $ signs so user never sees "$$350" next to our fixed $ prefix
       const cleaned = budgetInput.value.replace(/\$/g, '').replace(/[^0-9.,\-\s–]/g, '');
       if (cleaned !== budgetInput.value) {
         budgetInput.value = cleaned;
@@ -360,20 +383,34 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (contactForm && formStatus) {
+    const nameEl = contactForm.elements.name;
+    const emailEl = contactForm.elements.email;
+    const messageEl = contactForm.elements.message;
+
+    [nameEl, emailEl, messageEl].forEach((field) => {
+      if (!field) return;
+      field.addEventListener('input', () => field.removeAttribute('aria-invalid'));
+    });
+
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = contactForm.elements.name.value.trim();
-      const email = contactForm.elements.email.value.trim();
-      const message = contactForm.elements.message.value.trim();
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
+      const message = messageEl.value.trim();
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
       if (!name || !email || !message) {
+        const firstEmpty = !name ? nameEl : (!email ? emailEl : messageEl);
+        firstEmpty.setAttribute('aria-invalid', 'true');
+        firstEmpty.focus();
         formStatus.textContent = 'Please fill in your name, email, and message.';
         formStatus.classList.add('is-error');
         return;
       }
 
       if (!emailRegex.test(email)) {
+        emailEl.setAttribute('aria-invalid', 'true');
+        emailEl.focus();
         formStatus.textContent = 'Please enter a valid email address.';
         formStatus.classList.add('is-error');
         return;
@@ -387,50 +424,76 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* =========================================================
-     7. Free Interactive English Map (Leaflet + CartoDB Positron + Google-style Pin)
+     7. Lazy-Loaded Free Interactive English Map (Leaflet + Esri Light Gray)
      ========================================================= */
   const mapEl = document.getElementById('workshopMap');
   if (mapEl && window.L) {
-    // San Francisco Civic Center / Public Square area
-    const workshopCoords = [37.7793, -122.4193];
+    const desktopQuery = window.matchMedia('(min-width: 1201px)');
+    let mapInstance = null;
 
-    const map = L.map(mapEl, {
-      center: workshopCoords,
-      zoom: 15,
-      scrollWheelZoom: false,
-      zoomControl: true,
-    });
+    const initMap = () => {
+      if (mapInstance || !desktopQuery.matches) return;
 
-    // Esri World Light Gray Canvas: 100% free, zero API key, ultra-minimalist English street map (no yellow roads, no POI clutter)
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-      attribution: '&copy; Esri, HERE, Garmin, OpenStreetMap',
-      maxZoom: 16,
-    }).addTo(map);
+      const workshopCoords = [37.7793, -122.4193];
+      mapInstance = L.map(mapEl, {
+        center: workshopCoords,
+        zoom: 15,
+        scrollWheelZoom: false,
+        zoomControl: true,
+      });
 
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 16,
-      pane: 'overlayPane',
-    }).addTo(map);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        attribution: '&copy; Esri, HERE, Garmin, OpenStreetMap',
+        maxZoom: 16,
+      }).addTo(mapInstance);
 
-    // Classic Google Maps style teardrop pin in brand accent orange (#FE7951)
-    const gmapsPinSvg = `
-      <svg width="34" height="46" viewBox="0 0 34 46" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 5px 8px rgba(0,0,0,0.28));">
-        <path d="M17 1C8.163 1 1 8.163 1 17C1 28.6 17 44.5 17 44.5C17 44.5 33 28.6 33 17C33 8.163 25.837 1 17 1Z" fill="#FE7951" stroke="#D95B35" stroke-width="1.4"/>
-        <circle cx="17" cy="17" r="6" fill="#FFFFFF"/>
-      </svg>
-    `;
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 16,
+        pane: 'overlayPane',
+      }).addTo(mapInstance);
 
-    const pinIcon = L.divIcon({
-      className: 'gmaps-pin-icon',
-      html: gmapsPinSvg,
-      iconSize: [34, 46],
-      iconAnchor: [17, 45],
-      popupAnchor: [0, -40],
-    });
+      const gmapsPinSvg = `
+        <svg width="34" height="46" viewBox="0 0 34 46" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 5px 8px rgba(0,0,0,0.28));">
+          <path d="M17 1C8.163 1 1 8.163 1 17C1 28.6 17 44.5 17 44.5C17 44.5 33 28.6 33 17C33 8.163 25.837 1 17 1Z" fill="#FE7951" stroke="#D95B35" stroke-width="1.4"/>
+          <circle cx="17" cy="17" r="6" fill="#FFFFFF"/>
+        </svg>
+      `;
 
-    L.marker(workshopCoords, { icon: pinIcon })
-      .addTo(map)
-      .bindPopup('<strong>Typer. Workshop</strong><br/>NX 234 Public Square, San Francisco');
+      const pinIcon = L.divIcon({
+        className: 'gmaps-pin-icon',
+        html: gmapsPinSvg,
+        iconSize: [34, 46],
+        iconAnchor: [17, 45],
+        popupAnchor: [0, -40],
+      });
+
+      L.marker(workshopCoords, { icon: pinIcon })
+        .addTo(mapInstance)
+        .bindPopup('<strong>Typer. Workshop</strong><br/>NX 234 Public Square, San Francisco');
+    };
+
+    const handleBreakpoint = () => {
+      if (!desktopQuery.matches) return;
+      if (!mapInstance) {
+        initMap();
+      } else {
+        setTimeout(() => mapInstance.invalidateSize(), 120);
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      const mapObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          handleBreakpoint();
+          if (mapInstance) mapObserver.disconnect();
+        }
+      }, { rootMargin: '250px' });
+      mapObserver.observe(mapEl);
+    } else {
+      handleBreakpoint();
+    }
+
+    desktopQuery.addEventListener('change', handleBreakpoint);
   }
 
   /* =========================================================
