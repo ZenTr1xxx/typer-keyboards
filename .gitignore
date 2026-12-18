@@ -1,4 +1,6 @@
 # Unused legacy uncompressed assets (optimized .webp & inline SVGs are used instead)
+assets/hero-keyboard.png
+assets/process-keyboard.png
 assets/work-redline.png
 assets/work-nothing.png
 assets/work-retrodial.png

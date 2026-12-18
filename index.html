@@ -7,6 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b3b3b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%23ffffff'%3ET%3Ctspan fill='%23fe7951'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="assets/hero-keyboard.webp" type="image/webp" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- Leaflet CSS (Free interactive map) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css" />
@@ -63,7 +64,7 @@
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="hero-keyboard-frame js-hero-kb">
           <div class="hero-kb-float">
-            <img src="assets/hero-keyboard.png" alt="Custom mechanical keyboard" class="hero-keyboard-img" draggable="false" />
+            <img src="assets/hero-keyboard.webp" alt="Custom mechanical keyboard" class="hero-keyboard-img" fetchpriority="high" decoding="async" draggable="false" />
           </div>
         </div>
       </div>
@@ -77,7 +78,7 @@
     <div class="process-layout">
       <div class="process-visual js-process-kb">
         <div class="process-kb-frame">
-          <img src="assets/process-keyboard.png" alt="Exploded view of custom mechanical keyboard components" class="process-kb-img" draggable="false" />
+          <img src="assets/process-keyboard.webp" alt="Exploded view of custom mechanical keyboard components" class="process-kb-img" loading="lazy" decoding="async" draggable="false" />
         </div>
       </div>
 
@@ -122,7 +123,7 @@
           <article class="work-card js-work-card">
             <div class="work-card-surface">
               <div class="work-media">
-                <img src="assets/work-redline.webp" alt="80% Redline Classic mechanical keyboard" class="work-img work-img--redline" decoding="async" draggable="false" />
+                <img src="assets/work-redline.webp" alt="80% Redline Classic mechanical keyboard" class="work-img work-img--redline" loading="lazy" decoding="async" draggable="false" />
               </div>
               <div class="work-body">
                 <h3 class="work-title">80% Redline Classic</h3>
@@ -141,7 +142,7 @@
           <article class="work-card js-work-card">
             <div class="work-card-surface">
               <div class="work-media">
-                <img src="assets/work-nothing.webp" alt="65% Nothing mechanical keyboard" class="work-img work-img--nothing" decoding="async" draggable="false" />
+                <img src="assets/work-nothing.webp" alt="65% Nothing mechanical keyboard" class="work-img work-img--nothing" loading="lazy" decoding="async" draggable="false" />
               </div>
               <div class="work-body">
                 <h3 class="work-title">65% "Nothing"</h3>
@@ -160,7 +161,7 @@
           <article class="work-card js-work-card">
             <div class="work-card-surface">
               <div class="work-media">
-                <img src="assets/work-retrodial.webp" alt="75% RetroDial mechanical keyboard" class="work-img work-img--retrodial" decoding="async" draggable="false" />
+                <img src="assets/work-retrodial.webp" alt="75% RetroDial mechanical keyboard" class="work-img work-img--retrodial" loading="lazy" decoding="async" draggable="false" />
               </div>
               <div class="work-body">
                 <h3 class="work-title">75% "RetroDial"</h3>
@@ -179,7 +180,7 @@
           <article class="work-card js-work-card">
             <div class="work-card-surface">
               <div class="work-media">
-                <img src="assets/work-obsidian.webp" alt="65% Obsidian Pulse mechanical keyboard" class="work-img work-img--studio" decoding="async" draggable="false" />
+                <img src="assets/work-obsidian.webp" alt="65% Obsidian Pulse mechanical keyboard" class="work-img work-img--studio" loading="lazy" decoding="async" draggable="false" />
               </div>
               <div class="work-body">
                 <h3 class="work-title">65% "Obsidian Pulse"</h3>
@@ -198,7 +199,7 @@
           <article class="work-card js-work-card">
             <div class="work-card-surface">
               <div class="work-media">
-                <img src="assets/work-sandstone.webp" alt="75% Sandstone Pro mechanical keyboard" class="work-img work-img--studio" decoding="async" draggable="false" />
+                <img src="assets/work-sandstone.webp" alt="75% Sandstone Pro mechanical keyboard" class="work-img work-img--studio" loading="lazy" decoding="async" draggable="false" />
               </div>
               <div class="work-body">
                 <h3 class="work-title">75% "Sandstone Pro"</h3>
@@ -217,7 +218,7 @@
           <article class="work-card js-work-card">
             <div class="work-card-surface">
               <div class="work-media">
-                <img src="assets/work-coppermint.webp" alt="60% Copper Mint mechanical keyboard" class="work-img work-img--studio" decoding="async" draggable="false" />
+                <img src="assets/work-coppermint.webp" alt="60% Copper Mint mechanical keyboard" class="work-img work-img--studio" loading="lazy" decoding="async" draggable="false" />
               </div>
               <div class="work-body">
                 <h3 class="work-title">60% "Copper Mint"</h3>
